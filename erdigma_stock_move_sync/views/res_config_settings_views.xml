@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_erdigma_sync" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.erdigma.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='operations_setting_container']" position="after">
+                <block title="Erdigma Sync" name="erdigma_stock_move_sync_setting_container">
+                    <setting id="erdigma_sync_active" string="Kirim Stock Move ke Erdigma"
+                             help="Setiap stock.move yang dibuat/berubah dikirim lewat cron ke endpoint di bawah. Default nonaktif. Saat diaktifkan, semua move yang berubah sejak modul dipasang akan terkirim.">
+                        <field name="erdigma_sync_active"/>
+                        <div class="content-group mt16" invisible="not erdigma_sync_active">
+                            <div class="row mt8">
+                                <label for="erdigma_sync_endpoint_url" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_sync_endpoint_url"
+                                       placeholder="https://host/api/open/odoo/v1/stock-move"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_sync_token" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_sync_token" password="True"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_sync_batch_size" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_sync_batch_size"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_sync_max_payload_kb" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_sync_max_payload_kb"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_sync_max_attempts" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_sync_max_attempts"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="erdigma_sync_company_filter" string="Filter Company"
+                             help="Kirim hanya move milik company terpilih. Kosong = semua company.">
+                        <field name="erdigma_sync_company_ids" widget="many2many_tags"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

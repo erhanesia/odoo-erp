@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_erdigma_sync" model="ir.ui.view">
+        <field name="name">stock.picking.form.erdigma.sync</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <!-- Hanya manager: tombol membuka model antrean yang aksesnya terbatas. -->
+                <button name="action_view_erdigma_sync" type="object" class="oe_stat_button"
+                        icon="fa-cloud-upload" groups="stock.group_stock_manager"
+                        invisible="erdigma_sync_count == 0">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Erdigma Sync</span>
+                        <field name="erdigma_sync_state" class="o_stat_value"/>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <!-- Info status sync untuk semua user stock (compute sudo, read-only). -->
+                <field name="erdigma_sync_state" string="Erdigma Sync" widget="badge"
+                       invisible="not erdigma_sync_state"
+                       decoration-success="erdigma_sync_state == 'sent'"
+                       decoration-warning="erdigma_sync_state in ('pending', 'in_flight', 'failed')"
+                       decoration-danger="erdigma_sync_state == 'dead'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

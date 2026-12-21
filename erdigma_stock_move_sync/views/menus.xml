@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_erdigma_stock_move_sync_root"
+              name="Erdigma Sync"
+              parent="stock.menu_stock_config_settings"
+              groups="stock.group_stock_manager"
+              sequence="90"/>
+    <menuitem id="menu_erdigma_stock_move_queue"
+              name="Antrean Sync"
+              parent="menu_erdigma_stock_move_sync_root"
+              action="action_erdigma_stock_move_queue"
+              sequence="10"/>
+    <menuitem id="menu_erdigma_stock_move_backfill"
+              name="Backfill / Resync"
+              parent="menu_erdigma_stock_move_sync_root"
+              action="action_erdigma_stock_move_backfill"
+              sequence="20"/>
+</odoo>
