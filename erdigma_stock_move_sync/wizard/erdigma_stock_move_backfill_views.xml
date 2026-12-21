@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erdigma_stock_move_backfill_view_form" model="ir.ui.view">
+        <field name="name">erdigma.stock.move.backfill.form</field>
+        <field name="model">erdigma.stock.move.backfill</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    Memasukkan ulang move yang cocok ke antrean Erdigma Sync (status Pending).
+                    Move yang sedang In Flight dilewati. Pengiriman dilakukan cron, bukan langsung.
+                </div>
+                <group>
+                    <group>
+                        <field name="date_field"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="company_ids" widget="many2many_tags"
+                               groups="base.group_multi_company"/>
+                        <field name="state"/>
+                        <field name="match_count"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_backfill" type="object" string="Masukkan ke Antrean"
+                            class="btn-primary" data-hotkey="q"
+                            confirm="Masukkan semua move yang cocok ke antrean kirim?"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erdigma_stock_move_backfill" model="ir.actions.act_window">
+        <field name="name">Erdigma Sync: Backfill / Resync</field>
+        <field name="res_model">erdigma.stock.move.backfill</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

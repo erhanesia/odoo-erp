@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Record rule global: antrean hanya terlihat di perusahaan aktif user. -->
+    <record id="erdigma_stock_move_queue_company_rule" model="ir.rule">
+        <field name="name">Erdigma Stock Move Queue: multi-company</field>
+        <field name="model_id" ref="model_erdigma_stock_move_queue"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

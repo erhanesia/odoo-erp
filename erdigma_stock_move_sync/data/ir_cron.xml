@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        Cron tetap aktif tetapi no-op selama flag "aktif" di Settings mati atau
+        endpoint/token kosong (default setelah install / setelah neutralize).
+    -->
+    <record id="ir_cron_send_stock_move_queue" model="ir.cron">
+        <field name="name">Erdigma Stock Move Sync: Kirim ke Erdigma</field>
+        <field name="model_id" ref="model_erdigma_stock_move_queue"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_queue()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>
