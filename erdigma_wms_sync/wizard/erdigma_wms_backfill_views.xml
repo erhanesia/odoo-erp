@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erdigma_wms_backfill_view_form" model="ir.ui.view">
+        <field name="name">erdigma.wms.backfill.form</field>
+        <field name="model">erdigma.wms.backfill</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info" role="alert">
+                    Mengantrekan tarikan data inbound/outbound lampau menurut tanggal (<b>date</b>) API,
+                    dipecah per 7 hari. Penarikan dan pemrosesan dilakukan worker cron di latar belakang
+                    (aman untuk rentang besar); pantau di Riwayat Tarikan dan Data Tarikan.
+                </div>
+                <div class="alert alert-warning" role="alert">
+                    Mode Done mengubah stok Odoo secara nyata. Pastikan stok awal sudah benar sebelum backfill
+                    (lihat Settings > Erdigma WMS Sync).
+                    <field name="mode_info" readonly="1" nolabel="1"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="direction"/>
+                        <field name="job_count"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_backfill" type="object" string="Antrekan Backfill"
+                            class="btn-primary" data-hotkey="q"
+                            confirm="Antrekan tarikan untuk rentang tanggal ini?"/>
+                    <button string="Batal" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erdigma_wms_backfill" model="ir.actions.act_window">
+        <field name="name">Erdigma WMS Sync: Backfill</field>
+        <field name="res_model">erdigma.wms.backfill</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

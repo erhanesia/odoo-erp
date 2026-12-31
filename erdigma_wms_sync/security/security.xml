@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Multi-company: baris tarikan/pemetaan terlihat bila company-nya company aktif user,
+         atau belum punya company (gudang belum dipetakan). -->
+    <record id="erdigma_wms_line_company_rule" model="ir.rule">
+        <field name="name">Erdigma WMS Line: multi-company</field>
+        <field name="model_id" ref="model_erdigma_wms_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="erdigma_wms_warehouse_company_rule" model="ir.rule">
+        <field name="name">Erdigma WMS Warehouse Mapping: multi-company</field>
+        <field name="model_id" ref="model_erdigma_wms_warehouse"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

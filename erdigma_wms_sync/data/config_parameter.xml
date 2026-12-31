@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Default Base URL = host dev. Diisi sekali saat install; bisa diubah di Settings.
+         Bila dikosongkan di Settings, parameter terhapus dan tarik/backfill ditolak
+         (cron no-op). Production: https://api-erdigma.zcode.id -->
+    <record id="param_base_url" model="ir.config_parameter">
+        <field name="key">erdigma_wms_sync.base_url</field>
+        <field name="value">https://erdigma-api.zcode.id</field>
+    </record>
+</odoo>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erdigma_wms_job_view_list" model="ir.ui.view">
+        <field name="name">erdigma.wms.job.list</field>
+        <field name="model">erdigma.wms.job</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="state == 'failed'" decoration-success="state == 'done'"
+                  decoration-muted="state == 'pending'">
+                <header>
+                    <button name="action_retry" type="object" string="Coba Lagi"
+                            confirm="Antrekan ulang job Gagal yang dipilih?"/>
+                </header>
+                <field name="create_date"/>
+                <field name="kind"/>
+                <field name="direction"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="state" widget="badge"/>
+                <field name="rows_fetched"/>
+                <field name="total_elements"/>
+                <field name="rows_created"/>
+                <field name="rows_updated"/>
+                <field name="attempts" optional="show"/>
+                <field name="error" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="erdigma_wms_job_view_form" model="ir.ui.view">
+        <field name="name">erdigma.wms.job.form</field>
+        <field name="model">erdigma.wms.job</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_retry" type="object" string="Coba Lagi" class="btn-primary"
+                            invisible="state != 'failed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,running,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="direction"/>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="started_at"/>
+                            <field name="finished_at"/>
+                            <field name="attempts"/>
+                            <field name="next_attempt_at"/>
+                            <field name="next_page"/>
+                            <field name="pull_count"/>
+                        </group>
+                    </group>
+                    <group string="Hasil">
+                        <field name="total_elements"/>
+                        <field name="rows_fetched"/>
+                        <field name="rows_created"/>
+                        <field name="rows_updated"/>
+                        <field name="rows_invalid"/>
+                        <field name="error"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erdigma_wms_job_view_search" model="ir.ui.view">
+        <field name="name">erdigma.wms.job.search</field>
+        <field name="model">erdigma.wms.job</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="filter_failed" string="Gagal" domain="[('state', '=', 'failed')]"/>
+                <filter name="filter_pending" string="Antre/Berjalan" domain="[('state', 'in', ('pending', 'running'))]"/>
+                <filter name="filter_done" string="Selesai" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter name="group_kind" string="Jenis" context="{'group_by': 'kind'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_erdigma_wms_job" model="ir.actions.act_window">
+        <field name="name">Riwayat Tarikan Erdigma WMS</field>
+        <field name="res_model">erdigma.wms.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="erdigma_wms_job_view_search"/>
+    </record>
+
+    <record id="action_erdigma_wms_pull_now" model="ir.actions.server">
+        <field name="name">Erdigma WMS Sync: Tarik Sekarang</field>
+        <field name="model_id" ref="model_erdigma_wms_job"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_pull_now()</field>
+    </record>
+</odoo>
