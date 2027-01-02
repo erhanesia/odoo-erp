@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_erdigma_wms_line_manager,erdigma.wms.line manager,model_erdigma_wms_line,stock.group_stock_manager,1,1,0,0
+access_erdigma_wms_line_admin,erdigma.wms.line admin,model_erdigma_wms_line,base.group_system,1,1,0,0
+access_erdigma_wms_warehouse_manager,erdigma.wms.warehouse manager,model_erdigma_wms_warehouse,stock.group_stock_manager,1,1,1,0
+access_erdigma_wms_warehouse_admin,erdigma.wms.warehouse admin,model_erdigma_wms_warehouse,base.group_system,1,1,1,0
+access_erdigma_wms_job_manager,erdigma.wms.job manager,model_erdigma_wms_job,stock.group_stock_manager,1,1,0,0
+access_erdigma_wms_job_admin,erdigma.wms.job admin,model_erdigma_wms_job,base.group_system,1,1,0,0
+access_erdigma_wms_backfill_manager,erdigma.wms.backfill manager,model_erdigma_wms_backfill,stock.group_stock_manager,1,1,1,1
+access_erdigma_wms_backfill_admin,erdigma.wms.backfill admin,model_erdigma_wms_backfill,base.group_system,1,1,1,1

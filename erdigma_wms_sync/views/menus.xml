@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_erdigma_wms_root"
+              name="Erdigma WMS Sync"
+              parent="stock.menu_stock_config_settings"
+              groups="stock.group_stock_manager,base.group_system"
+              sequence="91"/>
+    <menuitem id="menu_erdigma_wms_line" name="Data Tarikan"
+              parent="menu_erdigma_wms_root" action="action_erdigma_wms_line" sequence="10"/>
+    <menuitem id="menu_erdigma_wms_warehouse" name="Pemetaan Gudang"
+              parent="menu_erdigma_wms_root" action="action_erdigma_wms_warehouse" sequence="20"/>
+    <menuitem id="menu_erdigma_wms_job" name="Riwayat Tarikan"
+              parent="menu_erdigma_wms_root" action="action_erdigma_wms_job" sequence="30"/>
+    <menuitem id="menu_erdigma_wms_pull_now" name="Tarik Sekarang"
+              parent="menu_erdigma_wms_root" action="action_erdigma_wms_pull_now" sequence="40"/>
+    <menuitem id="menu_erdigma_wms_backfill" name="Backfill"
+              parent="menu_erdigma_wms_root" action="action_erdigma_wms_backfill" sequence="50"/>
+</odoo>

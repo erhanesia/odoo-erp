@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Tarikan terjadwal tiap 1 jam: mengantrekan jendela mundur. No-op selama "Tarik
+         Otomatis" nonaktif atau Base URL/API key kosong (default setelah install). -->
+    <record id="ir_cron_wms_pull_window" model="ir.cron">
+        <field name="name">Erdigma WMS Sync: Tarik Data (per jam)</field>
+        <field name="model_id" ref="model_erdigma_wms_job"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_pull_window()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <!-- Worker: menarik job antre (tombol, backfill, cron per jam) dan memproses baris
+         staging ke picking. Dipicu langsung oleh tombol/wizard; interval 10 menit sebagai
+         jaring pengaman (coba ulang job gagal, baris Gagal yang jatuh tempo). -->
+    <record id="ir_cron_wms_worker" model="ir.cron">
+        <field name="name">Erdigma WMS Sync: Worker (tarik &amp; proses)</field>
+        <field name="model_id" ref="model_erdigma_wms_job"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_worker()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">10</field>
+        <field name="interval_type">minutes</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

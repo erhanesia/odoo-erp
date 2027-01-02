@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erdigma_wms_line_view_list" model="ir.ui.view">
+        <field name="name">erdigma.wms.line.list</field>
+        <field name="model">erdigma.wms.line</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" decoration-danger="state == 'failed'"
+                  decoration-warning="attention or state == 'skipped'" decoration-success="state == 'done' and not attention"
+                  decoration-muted="state == 'pending'">
+                <header>
+                    <button name="action_reprocess" type="object" string="Proses Ulang"
+                            confirm="Jadwalkan baris terpilih untuk diproses ulang?"/>
+                </header>
+                <field name="date"/>
+                <field name="direction"/>
+                <field name="source"/>
+                <field name="order_no"/>
+                <field name="order_type" optional="show"/>
+                <field name="sku"/>
+                <field name="qty"/>
+                <field name="applied_qty" optional="hide"/>
+                <field name="warehouse_name" optional="show"/>
+                <field name="state" widget="badge"/>
+                <field name="attention" widget="badge" optional="show"/>
+                <field name="process_mode" optional="show"/>
+                <field name="picking_id" optional="show"/>
+                <field name="picking_state" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="reason" optional="show"/>
+                <field name="last_processed_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="erdigma_wms_line_view_form" model="ir.ui.view">
+        <field name="name">erdigma.wms.line.form</field>
+        <field name="model">erdigma.wms.line</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <header>
+                    <button name="action_reprocess" type="object" string="Proses Ulang" class="btn-primary"
+                            confirm="Jadwalkan baris ini untuk diproses ulang?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,done"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-warning" role="alert" invisible="not attention">
+                        <field name="attention" readonly="1"/>: <field name="reason" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="attention or not reason">
+                        <field name="reason" readonly="1" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Data API">
+                            <field name="direction"/>
+                            <field name="api_id"/>
+                            <field name="source"/>
+                            <field name="order_no"/>
+                            <field name="order_type"/>
+                            <field name="api_status" invisible="direction != 'inbound'"/>
+                            <field name="sku"/>
+                            <field name="expected_qty" invisible="direction != 'inbound'"/>
+                            <field name="qty"/>
+                            <field name="date"/>
+                            <field name="warehouse_name"/>
+                            <field name="warehouse_uuid"/>
+                            <field name="api_created_at"/>
+                            <field name="api_updated_at" invisible="direction != 'inbound'"/>
+                        </group>
+                        <group string="Hasil di Odoo">
+                            <field name="product_id"/>
+                            <field name="applied_qty"/>
+                            <field name="picking_id"/>
+                            <field name="picking_state"/>
+                            <field name="process_mode"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="last_processed_at"/>
+                            <field name="next_attempt_at"/>
+                            <field name="group_key"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Stock Move" name="moves">
+                            <field name="move_ids" readonly="1">
+                                <list>
+                                    <field name="reference"/>
+                                    <field name="product_id"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="quantity"/>
+                                    <field name="date"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Data Mentah" name="raw">
+                            <field name="raw_pretty" nolabel="1" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erdigma_wms_line_view_search" model="ir.ui.view">
+        <field name="name">erdigma.wms.line.search</field>
+        <field name="model">erdigma.wms.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_no"/>
+                <field name="sku"/>
+                <field name="api_id"/>
+                <field name="warehouse_name"/>
+                <field name="picking_id"/>
+                <filter name="filter_inbound" string="Inbound" domain="[('direction', '=', 'inbound')]"/>
+                <filter name="filter_outbound" string="Outbound" domain="[('direction', '=', 'outbound')]"/>
+                <separator/>
+                <filter name="filter_pending" string="Menunggu" domain="[('state', '=', 'pending')]"/>
+                <filter name="filter_done" string="Selesai" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_failed" string="Gagal" domain="[('state', '=', 'failed')]"/>
+                <filter name="filter_skipped" string="Dilewati" domain="[('state', '=', 'skipped')]"/>
+                <separator/>
+                <filter name="filter_attention" string="Perlu Perhatian"
+                        domain="['|', ('state', '=', 'failed'), ('attention', '!=', False)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_direction" string="Arah" context="{'group_by': 'direction'}"/>
+                    <filter name="group_source" string="Sumber" context="{'group_by': 'source'}"/>
+                    <filter name="group_warehouse" string="Gudang" context="{'group_by': 'warehouse_name'}"/>
+                    <filter name="group_date" string="Tanggal" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_erdigma_wms_line" model="ir.actions.act_window">
+        <field name="name">Data Tarikan Erdigma WMS</field>
+        <field name="res_model">erdigma.wms.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="erdigma_wms_line_view_search"/>
+    </record>
+</odoo>

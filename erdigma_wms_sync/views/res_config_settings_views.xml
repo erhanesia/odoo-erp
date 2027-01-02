@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_erdigma_wms" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.erdigma.wms</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='operations_setting_container']" position="after">
+                <block title="Erdigma WMS Sync" name="erdigma_wms_sync_setting_container">
+                    <setting id="erdigma_wms_active" string="Tarik Otomatis dari Erdigma WMS"
+                             help="Cron per jam menarik data barang masuk (inbound) dan keluar (outbound) dari API stock history Erdigma lalu memasukkannya sebagai transfer. Default nonaktif.">
+                        <field name="erdigma_wms_active"/>
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="erdigma_wms_base_url" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_base_url" placeholder="https://alamat-api-erdigma"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_wms_api_key" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_api_key" password="True"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_wms_window_days" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_window_days"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_wms_sweep_days" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_sweep_days"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="erdigma_wms_modes" string="Mode Proses Tarikan"
+                             help="Ready: transfer dibuat dan dikonfirmasi, divalidasi manual. Done: transfer langsung divalidasi sehingga stok Odoo berubah.">
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="erdigma_wms_inbound_mode" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_inbound_mode"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_wms_outbound_mode" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_outbound_mode"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="erdigma_wms_effective_info" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_effective_info"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="erdigma_wms_opening_stock_ok" string="Stok awal sudah benar"
+                             help="Mode Done baru berlaku bila dicentang.">
+                        <field name="erdigma_wms_opening_stock_ok"/>
+                        <div class="content-group mt16">
+                            <div class="row mt8">
+                                <label for="erdigma_wms_opening_stock_date" class="col-lg-3 o_light_label"/>
+                                <field name="erdigma_wms_opening_stock_date"/>
+                            </div>
+                        </div>
+                        <div class="alert alert-warning mt8" role="alert"
+                             invisible="erdigma_wms_opening_stock_ok and erdigma_wms_opening_stock_date">
+                            Peringatan: selama belum dicentang atau Tanggal mulai stok kosong, semua tarikan diproses sebagai Ready walau mode
+                            Done dipilih. Mode Done menggeser stok Odoo secara nyata (barang masuk menambah,
+                            barang keluar mengurangi), jadi pastikan stok awal Odoo sudah selaras dengan stok WMS
+                            pada tanggal awal tarikan sebelum mencentang. Validasi atau batalkan juga picking Ready lama:
+                            reservasinya memblokir stok untuk outbound Done.
+                        </div>
+                        <div class="alert alert-info mt8" role="alert" invisible="not erdigma_wms_opening_stock_ok or not erdigma_wms_opening_stock_date">
+                            Mode Done aktif sesuai pilihan di atas. Baris tarikan bertanggal sebelum
+                            Tanggal mulai stok disimpan tetapi Dilewati (tanpa picking).
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
